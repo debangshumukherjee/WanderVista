@@ -1,0 +1,80 @@
+$primary-teal: #0d9488;
+$text-dark: #333;
+$text-gray: #6b7280;
+$bg-light: #f9fafb;
+$border-color: #e5e7eb;
+
+.comment-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border-bottom: 1px solid $border-color;
+
+  img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 5px;
+  }
+
+  .comment-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  
+  .comment-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+
+    .username {
+      font-weight: 600;
+      color: $text-dark;
+    }
+    .timestamp {
+      font-size: 0.8rem;
+      color: $text-gray;
+      margin-left: 0.75rem;
+    }
+  }
+
+  .comment-text {
+    color: $text-dark;
+    line-height: 1.6;
+    padding-bottom: 0.5rem;
+    white-space: pre-wrap; 
+  }
+  
+  .delete-btn {
+      margin-left: auto; 
+      background: none;
+      border: 1px solid $border-color;
+      color: $text-gray;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 28px; 
+      height: 28px;
+      border-radius: 6px;
+      line-height: 1;
+      transition: all 0.2s ease;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: #ef4444;
+        background-color: lighten(#ef4444, 35%);
+        border-color: lighten(#ef4444, 20%);
+      }
+  }
+  
+  &:hover .delete-btn {
+      opacity: 1;
+  }
+}
+

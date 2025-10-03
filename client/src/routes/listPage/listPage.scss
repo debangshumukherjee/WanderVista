@@ -1,0 +1,38 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$bg-light: #fffaf0;
+$border-color: #e5e7eb;
+
+.listPage {
+  padding-top: 80px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  background-color: lighten($bg-light, 2%);
+
+  .listContainer {
+    flex: 3;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+
+    .wrapper {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  .mapContainer {
+    flex: 2;
+    height: calc(100vh - 80px);
+    position: sticky;
+    top: 80px;
+    border-left: 1px solid $border-color;
+
+    @include md {
+      display: none;
+    }
+  }
+}

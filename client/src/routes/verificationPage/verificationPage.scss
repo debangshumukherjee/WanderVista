@@ -1,0 +1,161 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-light: #ffffff;
+$text-dark: #333;
+$text-gray: #6b7280;
+$bg-light: #fffaf0;
+$border-color: #d1d5db;
+$success-green: #10b981;
+$error-red: #ef4444;
+
+.verificationPage {
+  padding-top: 80px;
+  padding-bottom: 3rem;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom right, $bg-light, lighten($accent-orange, 35%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  .content-wrapper {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: $text-gray;
+      line-height: 1.6;
+
+      strong {
+        color: $primary-teal;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .formContainer {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid lighten($accent-amber, 25%);
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $text-gray;
+        margin-bottom: 0.5rem;
+      }
+
+      input {
+        padding: 0.75rem 1rem;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+        font-size: 1.5rem;
+        text-align: center;
+        letter-spacing: 0.5rem;
+        font-family: 'Courier New', Courier, monospace;
+        &::placeholder {
+            letter-spacing: 0;
+        }
+
+        &:focus {
+          outline: none;
+          border-color: $accent-orange;
+          box-shadow: 0 0 0 3px rgba($accent-orange, 0.2);
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, $accent-orange, $accent-amber);
+      color: $text-light;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        transform: scale(1.02);
+        filter: brightness(1.1);
+      }
+
+      &:disabled {
+        background: lighten($accent-amber, 20%);
+        cursor: not-allowed;
+      }
+    }
+    
+    .error-message, .success-message {
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 0.75rem;
+        border-radius: 8px;
+    }
+
+    .error-message {
+      color: darken($error-red, 10%);
+      background-color: lighten($error-red, 35%);
+    }
+
+    .success-message {
+        color: darken($success-green, 10%);
+        background-color: lighten($success-green, 40%);
+    }
+  }
+
+  .resend-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    p {
+      color: $text-gray;
+      font-size: 0.9rem;
+
+      a {
+        color: $primary-teal;
+        font-weight: 600;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+

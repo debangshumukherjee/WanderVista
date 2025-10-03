@@ -1,0 +1,5 @@
+@use "../forgotPassword/forgotPassword.scss" as *;
+
+.forgotUsernamePage {
+  @extend .forgotPasswordPage;
+}

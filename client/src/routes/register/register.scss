@@ -1,0 +1,190 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$primary-emerald: #10b981;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-light: #ffffff;
+$text-dark: #333;
+$text-gray: #6b7280;
+$bg-light: #fffaf0;
+$border-color: #d1d5db;
+
+.registerPage {
+  padding-top: 80px; 
+  padding-bottom: 3rem;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  box-sizing: border-box; 
+  
+  background: linear-gradient(to bottom right, $bg-light, lighten($accent-orange, 35%));
+  position: relative;
+  overflow-x: hidden;
+
+  .content-wrapper {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+    margin-top: 2rem; 
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: $text-gray;
+    }
+  }
+
+  .formContainer {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid lighten($accent-amber, 25%);
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      @include sm {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $text-gray;
+        margin-bottom: 0.5rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease;
+        font-size: 1rem;
+
+        &:focus {
+          outline: none;
+          border-color: $accent-orange;
+          box-shadow: 0 0 0 3px rgba($accent-orange, 0.2);
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, $accent-orange, $accent-amber);
+      color: $text-light;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        transform: scale(1.02);
+        filter: brightness(1.1);
+      }
+
+      &:disabled {
+        background: lighten($accent-amber, 20%);
+        cursor: not-allowed;
+      }
+    }
+
+    .error-message {
+      color: #ef4444;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    p {
+      color: $text-gray;
+      font-size: 0.9rem;
+
+      a {
+        color: $primary-teal;
+        font-weight: 600;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+  
+  .benefits {
+    background: white;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid lighten($accent-amber, 25%);
+    text-align: center;
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $text-dark;
+      margin-bottom: 1.5rem;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      @include sm {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+    .benefit-item {
+      .icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      h4 {
+        font-weight: 500;
+        color: $text-dark;
+        margin-bottom: 0.25rem;
+      }
+      p {
+        font-size: 0.8rem;
+        color: $text-gray;
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+@use "../../responsive" as *;
+
+$primary-teal: #0d9488;
+$primary-emerald: #10b981;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-light: #ffffff;
+$notification-red: #ef4444;
+
+@mixin notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: $notification-red;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+nav {
+  height: 80px;
+  width:100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  background: linear-gradient(to right, $primary-teal, $primary-emerald);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  color: $text-light;
+  position:fixed;
+  top: 0;
+  z-index: 1001;
+
+  a {
+    color: $text-light;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &.active {
+      background-color: rgba(0, 0, 0, 0.15);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .left {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 0;
+
+      &:hover {
+        background-color: transparent;
+        transform: scale(1.05);
+      }
+      &.active {
+        background-color: transparent;
+        box-shadow: none;
+      }
+
+      img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .right {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 1.5rem;
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: bold;
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid $accent-amber;
+      }
+    }
+
+    .profile-btn,
+    .signup-btn {
+      background: linear-gradient(to right, $accent-orange, $accent-amber);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      &:hover {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+        background: linear-gradient(to right, $accent-orange, $accent-amber);
+      }
+
+      &.active {
+        background: linear-gradient(to right, $accent-orange, $accent-amber);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2), inset 0 0 0 2px $text-light;
+      }
+    }
+    
+    .profile-btn {
+      position: relative; 
+      display: inline-block;
+
+      .notification {
+        @include notification-badge;
+      }
+    }
+
+    .mobile-avatar {
+      display: none;
+    }
+
+    .menuIcon {
+      display: none;
+      z-index: 1002;
+      cursor: pointer;
+
+      img {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    .menu {
+      display: none;
+    }
+  }
+}
+
+@include md {
+  nav {
+    padding: 0 1rem;
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .right {
+      .menuIcon {
+        display: block;
+      }
+      
+      .mobile-avatar {
+        display: block;
+        position: relative;
+
+        img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid $accent-amber;
+        }
+
+        .notification {
+          @include notification-badge; 
+          border-color: $primary-teal; 
+        }
+      }
+
+      .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: $primary-teal;
+        transition: right 0.4s ease-in-out;
+        z-index: 1001;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+
+        &.active {
+          right: 0;
+        }
+
+        a {
+          font-size: 24px;
+        }
+
+        hr {
+          width: 80%;
+          border-color: rgba(255, 255, 255, 0.2);
+        }
+      }
+    }
+  }
+}

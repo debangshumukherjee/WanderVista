@@ -1,0 +1,192 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$primary-emerald: #10b981;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-light: #ffffff;
+$text-dark: #333;
+$text-gray: #6b7280;
+$text-muted: #94a3b8; 
+$bg-light: #fffaf0;
+$border-color: #d1d5db;
+
+@mixin section-padding {
+  padding: 5rem 1rem;
+  @include md {
+    padding: 4rem 1rem;
+  }
+}
+@mixin container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.planPage {
+  background-color: $bg-light;
+  padding-top: 80px;
+
+  // --- Hero Section ---
+  .hero {
+    position: relative;
+    color: $text-light;
+    text-align: center;
+    padding: 4rem 1rem;
+    background-image: linear-gradient(to right, rgba($primary-teal, 0.7), rgba($primary-emerald, 0.5)), url("/bg2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    .hero-background, .hero-overlay {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      h1 { font-size: 3rem; font-weight: 700; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+      p { max-width: 600px; margin: 1rem auto 0; font-size: 1.25rem; color: lighten($text-muted, 20%); }
+    }
+  }
+
+  // --- Form Section ---
+  .form-section {
+    position: relative;
+    z-index: 2; 
+    @include section-padding;
+    background-color: white;
+
+    .form-wrapper {
+      @include container;
+      max-width: 700px;
+      background-color: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 1px solid lighten($accent-amber, 25%);
+      h2 { text-align: center; font-size: 2rem; color: $text-dark; margin-bottom: 2rem; }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .input-group, .radio-group, .checkbox-group {
+        label { font-size: 0.9rem; font-weight: 500; color: $text-gray; margin-bottom: 0.5rem; display: block; }
+        input[type="text"], input[type="number"], select {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid $border-color;
+          border-radius: 8px;
+          &:focus { outline: none; border-color: $accent-orange; box-shadow: 0 0 0 3px rgba($accent-orange, 0.2); }
+        }
+      }
+      
+      .grid-2-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        @include sm { grid-template-columns: 1fr; }
+      }
+
+      .radio-group .options, .checkbox-group .options {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        @include sm { grid-template-columns: repeat(2, 1fr); }
+        label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; span { text-transform: capitalize; }}
+        input { accent-color: $accent-orange; }
+      }
+      .checkbox-group .options { grid-template-columns: repeat(3, 1fr); }
+
+      .submit-button-wrapper {
+        text-align: center;
+        padding-top: 1rem;
+        button {
+          padding: 0.8rem 2rem; border: none; border-radius: 8px; font-size: 1.1rem;
+          background: linear-gradient(to right, $accent-orange, $accent-amber);
+          color: $text-light; font-weight: 600; cursor: pointer;
+          transition: all 0.2s ease;
+          &:hover { transform: scale(1.05); filter: brightness(1.1); }
+        }
+      }
+    }
+  }
+
+  // --- AI Calc Loader ---
+  .ai-calc-section {
+    position: relative; z-index: 2; background: $bg-light;
+    @include section-padding;
+    .ai-calculator-loader {
+      @include container; text-align: center; color: $text-dark;
+      h3 { font-size: 1.75rem; margin-bottom: 1rem; }
+      .spinner {
+        width: 50px; height: 50px; border: 5px solid lighten($border-color, 5%);
+        border-top-color: $primary-teal; border-radius: 50%;
+        margin: 2rem auto 0;
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  // --- Results Section ---
+  .results-section {
+    position: relative; z-index: 2;
+    @include section-padding;
+    background: linear-gradient(to right, $primary-teal, $primary-emerald);
+    color: $text-light;
+    text-align: center;
+    .container { @include container; }
+    h3 { font-size: 2rem; margin-bottom: 2rem; }
+    .total-cost {
+      background-color: rgba(255,255,255,0.1);
+      padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem;
+      .amount { font-size: 3rem; font-weight: 700; }
+      p { color: lighten($text-muted, 20%); }
+    }
+    .cost-breakdown {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;
+      @include sm { grid-template-columns: 1fr; }
+      .breakdown-item {
+        background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;
+        h4 { font-weight: 600; margin-bottom: 0.5rem; }
+        p { font-size: 1.5rem; font-weight: 700; margin: 0; }
+      }
+    }
+    .actions {
+      display: flex; justify-content: center; gap: 1rem;
+      .btn-primary, .btn-secondary {
+        padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none;
+        transition: all 0.2s ease;
+      }
+      .btn-primary { background: linear-gradient(to right, $accent-orange, $accent-amber); color: $text-light; &:hover { transform: scale(1.05); } }
+      .btn-secondary { background-color: rgba(255,255,255,0.2); color: $text-light; border: 1px solid rgba(255,255,255,0.3); &:hover { background-color: rgba(255,255,255,0.3); } }
+    }
+  }
+
+  // --- Features Section ---
+  .features-section {
+    position: relative; z-index: 2;
+    @include section-padding; background-color: white; text-align: center;
+    .container { @include container; }
+    h2 { font-size: 2rem; color: $text-dark; margin-bottom: 3rem; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      @include md { grid-template-columns: 1fr; }
+    }
+    .feature-item {
+      .icon-wrapper {
+        width: 4rem; height: 4rem; border-radius: 50%;
+        margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(to right, $accent-orange, $accent-amber);
+        &.style-2 { background: linear-gradient(to right, $primary-teal, $primary-emerald); }
+        svg { width: 2rem; height: 2rem; color: $text-light; }
+      }
+      h3 { font-size: 1.25rem; color: $text-dark; margin-bottom: 0.5rem; }
+    }
+  }
+}
+

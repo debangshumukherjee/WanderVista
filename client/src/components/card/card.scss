@@ -1,0 +1,195 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-dark: #333;
+$text-gray: #6b7280;
+$border-color: #f3e5d8;
+$like-red: #ef4444;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .imageContainer {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    display: block;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .categoryTag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: linear-gradient(to right, $accent-orange, $primary-teal);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .textContainer {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .title-and-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-dark;
+      
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.2s ease;
+        &:hover {
+          color: $primary-teal;
+        }
+      }
+    }
+    
+    .star-rating-display {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: $text-gray;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+
+        .star {
+            color: $accent-amber;
+            font-size: 1rem;
+        }
+        .rating-value {
+            font-weight: 600;
+            color: $text-dark;
+        }
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: $text-gray;
+      font-size: 0.9rem;
+
+      img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    margin-top: auto;
+    border-top: 1px solid $border-color;
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $text-dark;
+      
+      img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+
+    .icons {
+      display: flex;
+      gap: 0.75rem;
+
+      .icon {
+        border: 1px solid #ddd;
+        padding: 6px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+        gap: 5px;
+        
+        span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: $text-gray;
+        }
+
+        &:hover {
+          background-color: #f0f0f0;
+        }
+        
+        img {
+          width: 18px;
+          height: 18px;
+        }
+
+        &.like-icon {
+          &.liked {
+            background-color: lighten($like-red, 40%);
+            border-color: $like-red;
+            img {
+              filter: invert(34%) sepia(98%) saturate(6138%) hue-rotate(349deg) brightness(97%) contrast(91%);
+            }
+            span {
+              color: $like-red;
+              font-weight: 600;
+            }
+          }
+        }
+        
+        &.save-icon {
+            &.saved {
+                background-color: lighten($accent-amber, 35%);
+                border-color: $accent-amber;
+                img {
+                    filter: invert(77%) sepia(50%) saturate(2250%) hue-rotate(359deg) brightness(101%) contrast(101%);
+                }
+            }
+        }
+      }
+    }
+  }
+}
+

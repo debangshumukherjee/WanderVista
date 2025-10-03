@@ -1,0 +1,73 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$text-dark: #333;
+$text-gray: #6b7280;
+
+.leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 10px;
+}
+.leaflet-popup-content {
+  margin: 0;
+  width: 220px !important;
+}
+.leaflet-popup-tip-container {
+  display: none;
+}
+
+
+.pin-popup {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+
+  img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+    width: 100%;
+
+    a {
+      font-weight: 600;
+      color: $text-dark;
+      text-decoration: none;
+      font-size: 1rem;
+      &:hover {
+        color: $primary-teal;
+        text-decoration: underline;
+      }
+    }
+
+    .location {
+        font-size: 0.8rem;
+        color: $text-gray;
+        margin: 0;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: $text-dark;
+        font-weight: 500;
+        margin-top: 0.25rem;
+
+        img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+    }
+  }
+}

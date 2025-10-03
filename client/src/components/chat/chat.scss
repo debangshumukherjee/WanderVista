@@ -1,0 +1,353 @@
+@use "../../responsive" as *;
+
+// Theme Colors
+$primary-teal: #0d9488;
+$accent-orange: #fb923c;
+$accent-amber: #f59e0b;
+$text-dark: #333;
+$text-gray: #6b7280;
+$bg-light: #fffaf0;
+$border-color: #e5e7eb;
+$error-red: #ef4444;
+
+.chat {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .chat-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+    padding-right: 1rem;
+    transition: flex 0.3s ease-in-out;
+    min-height: 0;
+
+    h1 {
+      font-weight: 600;
+      color: $text-dark;
+      font-size: 1.5rem;
+    }
+
+    &__item {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      border: 1px solid $border-color;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: lighten($bg-light, 2%) !important;
+      }
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .texts {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        overflow: hidden;
+        min-width: 0; // --- Allows text to truncate in a flex container ---
+
+        span {
+          font-weight: 600;
+          color: $text-dark;
+        }
+
+        p {
+          font-size: 0.875rem;
+          color: $text-gray;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+    .no-chats {
+      color: $text-gray;
+      text-align: center;
+      margin-top: 2rem;
+    }
+  }
+
+  .chatbox {
+    flex: 4;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 0;
+
+    &__header {
+      background-color: $primary-teal;
+      padding: 1rem;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .user {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        img {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .delete-mode-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0.5rem;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+          }
+
+          img {
+            width: 20px;
+            height: 20px;
+            filter: brightness(0) invert(1);
+          }
+        }
+        .close {
+          cursor: pointer;
+          padding: 0.5rem;
+          border-radius: 50%;
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: red;
+          }
+        }
+      }
+    }
+
+    &__messages {
+      flex: 1;
+      overflow: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      &.delete-mode {
+        .message-item.own {
+          cursor: pointer;
+          &:hover {
+            background-color: rgba($primary-teal, 0.1);
+          }
+        }
+      }
+
+      .message-item {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.75rem;
+        max-width: 80%;
+        width: fit-content;
+
+        .message-checkbox {
+          width: 18px;
+          height: 18px;
+          accent-color: $primary-teal;
+        }
+
+        &.own {
+          align-self: flex-end;
+          flex-direction: row-reverse;
+          .message-wrapper {
+            align-items: flex-end;
+          }
+        }
+        &.other {
+          align-self: flex-start;
+          .message-wrapper {
+            align-items: flex-start;
+          }
+        }
+
+        .message-wrapper {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .message-content {
+          width: fit-content;
+          position: relative;
+          p {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word; // --- Forces long words to wrap ---
+          }
+        }
+
+        span {
+          font-size: 0.75rem;
+          color: $text-gray;
+          margin-top: 0.25rem;
+          display: block;
+          padding: 0 0.5rem;
+        }
+
+        &.own .message-content p {
+          background-color: $primary-teal;
+          color: white;
+        }
+        &.other .message-content p {
+          background-color: #f3f4f6;
+          color: $text-dark;
+        }
+
+        &.sending {
+          opacity: 0.6;
+        }
+
+        &.failed .message-content {
+          p {
+            border: 1px solid $error-red;
+            background-color: lighten($error-red, 35%);
+            color: darken($error-red, 10%);
+          }
+          .retry-indicator {
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: $error-red;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    .delete-actions {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background-color: darken($bg-light, 2%);
+      border-top: 1px solid $border-color;
+
+      button {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:first-child {
+          background-color: #ef4444;
+          color: white;
+          flex-grow: 1;
+
+          &:hover {
+            background-color: darken(#ef4444, 10%);
+          }
+          &:disabled {
+            background-color: lighten(#ef4444, 20%);
+            cursor: not-allowed;
+          }
+        }
+
+        &:last-child {
+          background-color: #e5e7eb;
+          color: $text-dark;
+          &:hover {
+            background-color: darken(#e5e7eb, 10%);
+          }
+        }
+      }
+    }
+
+    &__form {
+      border-top: 1px solid $border-color;
+      height: 80px;
+      display: flex;
+      transition: opacity 0.3s ease;
+
+      &.disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      textarea {
+        flex: 1;
+        border: none;
+        padding: 1rem;
+        resize: none;
+        font-family: inherit;
+        font-size: 1rem;
+        &:focus {
+          outline: none;
+        }
+      }
+
+      button {
+        width: 100px;
+        background-color: $accent-amber;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+        &:hover {
+          background-color: darken($accent-amber, 10%);
+        }
+      }
+    }
+  }
+
+  &.chat-open {
+    .chat-list {
+      flex: 1;
+    }
+    @include md {
+      .chat-list {
+        display: none;
+      }
+      .chatbox {
+        flex: 1;
+      }
+    }
+  }
+}
+

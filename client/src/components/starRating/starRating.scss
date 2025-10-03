@@ -1,0 +1,31 @@
+.star-rating {
+  display: flex;
+  align-items: center;
+
+  button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0 2px;
+    
+    .star {
+      font-size: 24px;
+      transition: color 0.2s;
+    }
+
+    &.off .star {
+      color: #ccc;
+    }
+
+    &.on .star {
+      color: #ffc107;
+    }
+  }
+
+  &.read-only {
+    button {
+      cursor: default;
+    }
+  }
+}
