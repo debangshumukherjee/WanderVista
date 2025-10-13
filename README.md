@@ -1,4 +1,4 @@
-# **WanderVista: Travel Vlogging & AI Trip Planner Platform**
+# **WanderVista: Travel Vlogging & AI Trip Cost Estimation Platform**
 
 ## **Table of Contents**
 
